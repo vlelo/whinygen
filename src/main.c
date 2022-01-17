@@ -5,14 +5,15 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <unistd.h>
 
 #include <SDL.h>
 #include <gtk/gtk.h>
 
 #include "SDL_audio.h"
+#include "app.h"
 #include "mersenne.h"
 #include "white_noise.h"
-#include "app.h"
 
 //------------------------------------------------------------------//
 //                               Main                               //
@@ -20,44 +21,61 @@
 
 int main(int argc, char *argv[])
 {
+  (void) argc;
+  (void) argv;
+
   GtkApplication *app;
-  int status;
+  int status = 0;
 
-  seed_mt(generate_seed());
+  // seed_mt(generate_seed());
+  //
+  // if (SDL_Init(SDL_INIT_AUDIO) < 0) {
+  //   fprintf(stderr,
+  //           "ERROR: could not initialize SDL: %s\n",
+  //           SDL_GetError());
+  //   exit(EXIT_FAILURE);
+  // }
+  //
+  // SDL_AudioDeviceID dev;
+  // SDL_AudioSpec desired = {
+  //   .freq = FREQ,
+  //   .format = AUDIO_S16LSB,
+  //   .channels = 1,
+  //   .callback = white_noise_callback,
+  //   .userdata = NULL,
+  // };
+  // SDL_AudioSpec obtained;
+  //
+  // if ((dev = SDL_OpenAudioDevice(
+  //        NULL, 0, &desired, &obtained, SDL_AUDIO_ALLOW_ANY_CHANGE)) ==
+  //     0)
+  // {
+  //   fprintf(stderr,
+  //           "ERROR: could not open audio device: %s\n",
+  //           SDL_GetError());
+  //   exit(EXIT_FAILURE);
+  // };
 
-  if (SDL_Init(SDL_INIT_AUDIO) < 0) {
-    fprintf(stderr,
-            "ERROR: could not initialize SDL: %s\n",
-            SDL_GetError());
-    exit(EXIT_FAILURE);
-  }
-
-  SDL_AudioSpec desired = {
-    .freq = FREQ,
-    .format = AUDIO_U16LSB,
-    .channels = 1,
-    .callback = white_noise_callback,
-  };
-
-  if (SDL_OpenAudio(&desired, NULL) < 0) {
-    fprintf(stderr,
-            "ERROR: could not open audio device: %s\n",
-            SDL_GetError());
-    exit(EXIT_FAILURE);
-  }
-
-  app = gtk_application_new("xyz.vleo.whinygen", G_APPLICATION_FLAGS_NONE);
+  app = gtk_application_new("xyz.vleo.whinygen",
+                            G_APPLICATION_FLAGS_NONE);
   g_signal_connect(app, "activate", G_CALLBACK(activate), NULL);
   status = g_application_run(G_APPLICATION(app), argc, argv);
 
-	// SDL_PauseAudio(0);
-	//
-	// while (1) {
-	//
-	// }
-	//
+  // SDL_PauseAudioDevice(dev, 0);
+  //
+  // bool quit = false;
+  // SDL_Event pEvent;
+  // while (!quit) {
+  //   while (SDL_PollEvent(&pEvent)) /* handle events here */ {
+  //     if (pEvent.type == SDL_QUIT) {
+  //       quit = true;
+  //     }
+  //   }
+  // }
+
   SDL_Quit();
   g_object_unref(app);
 
   return status;
+  // return 0;
 }

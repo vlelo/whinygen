@@ -56,9 +56,12 @@ int main(int argc, char *argv[])
   //   exit(EXIT_FAILURE);
   // };
 
+	audioData_t *audio_data = malloc(sizeof(audioData_t));
+	audio_data -> callback = WHITE_NOISE;
+
   app = gtk_application_new("xyz.vleo.whinygen",
                             G_APPLICATION_FLAGS_NONE);
-  g_signal_connect(app, "activate", G_CALLBACK(activate), NULL);
+  g_signal_connect(app, "activate", G_CALLBACK(activate), audio_data);
   status = g_application_run(G_APPLICATION(app), argc, argv);
 
   // SDL_PauseAudioDevice(dev, 0);
@@ -74,6 +77,7 @@ int main(int argc, char *argv[])
   // }
 
   SDL_Quit();
+	free(audio_data);
   g_object_unref(app);
 
   return status;

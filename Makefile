@@ -7,7 +7,7 @@ CFLAGS := -Wall -Wextra -std=c11 -pedantic
 
 CFLAGS += -Wdeprecated-declarations
 CFLAGS += `$(PKG_CONFIG) --cflags sdl2 gtk4`
-LIBS := `$(PKG_CONFIG) --libs sdl2 gtk4`
+LIBS := `$(PKG_CONFIG) --libs sdl2 gtk4` -lm
 
 OPTIMIZATION := -O2
 DEBUGGING := -O0 -g -DDEBUG

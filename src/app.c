@@ -130,7 +130,7 @@ void activate(GtkApplication *app, gpointer user_data)
   gtk_box_append(GTK_BOX(box), button);
 
   GtkAdjustment *adj =
-    gtk_adjustment_new(440.0, 1.0, 20000.0, 1.0, 0.0, 0.0);
+    gtk_adjustment_new(440.0, 20.0, 20000.0, 1.0, 0.0, 0.0);
   GtkWidget *scale = gtk_scale_new(GTK_ORIENTATION_HORIZONTAL, adj);
   GtkWidget *text = gtk_text_new();
 

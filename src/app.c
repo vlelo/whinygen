@@ -25,27 +25,41 @@ void audio_pause(GtkWidget *widget, gpointer data)
   SDL_PauseAudioDevice(device, device_state);
 }
 
-void set_callback_white_noise(GtkWidget *widget, gpointer user_data)
+void set_callback_white_noise_passive(GtkWidget *widget,
+                                      gpointer user_data)
 {
-	(void) widget;
-	((audioData_t*) user_data) -> callback = WHITE_NOISE;
+  (void) widget;
+  ((audioData_t *) user_data)->callback = WHITE_NOISE_PASSIVE;
+}
+
+void set_callback_white_noise_active(GtkWidget *widget,
+                                     gpointer user_data)
+{
+  (void) widget;
+  ((audioData_t *) user_data)->callback = WHITE_NOISE_ACTIVE;
 }
 
 void set_callback_square_wave(GtkWidget *widget, gpointer user_data)
 {
-	(void) widget;
-	((audioData_t*) user_data) -> callback = SQUARE_WAVE;
+  (void) widget;
+  ((audioData_t *) user_data)->callback = SQUARE_WAVE;
 }
 
 void set_callback_sin_wave(GtkWidget *widget, gpointer user_data)
 {
-	(void) widget;
-	((audioData_t*) user_data) -> callback = SIN_WAVE;
+  (void) widget;
+  ((audioData_t *) user_data)->callback = SIN_WAVE;
 }
 
 void change_freq(GtkAdjustment *self, gpointer user_data)
 {
   ((audioData_t *) user_data)->freq =
+    (size_t) gtk_adjustment_get_value(self);
+}
+
+void change_gain(GtkAdjustment *self, gpointer user_data)
+{
+  ((audioData_t *) user_data)->gain =
     (size_t) gtk_adjustment_get_value(self);
 }
 
@@ -117,16 +131,30 @@ void activate(GtkApplication *app, gpointer user_data)
   g_signal_connect(button, "clicked", G_CALLBACK(audio_pause), NULL);
   gtk_box_append(GTK_BOX(box), button);
 
-  button = gtk_button_new_with_label("White Noise");
-  g_signal_connect(button, "clicked", G_CALLBACK(set_callback_white_noise), user_data);
+  button = gtk_button_new_with_label("White Noise Passive Filter");
+  g_signal_connect(button,
+                   "clicked",
+                   G_CALLBACK(set_callback_white_noise_passive),
+                   user_data);
+  gtk_box_append(GTK_BOX(box), button);
+
+  button = gtk_button_new_with_label("White Noise Active Filter");
+  g_signal_connect(button,
+                   "clicked",
+                   G_CALLBACK(set_callback_white_noise_active),
+                   user_data);
   gtk_box_append(GTK_BOX(box), button);
 
   button = gtk_button_new_with_label("Square Wave");
-  g_signal_connect(button, "clicked", G_CALLBACK(set_callback_square_wave), user_data);
+  g_signal_connect(button,
+                   "clicked",
+                   G_CALLBACK(set_callback_square_wave),
+                   user_data);
   gtk_box_append(GTK_BOX(box), button);
 
   button = gtk_button_new_with_label("Sin Wave");
-  g_signal_connect(button, "clicked", G_CALLBACK(set_callback_sin_wave), user_data);
+  g_signal_connect(
+    button, "clicked", G_CALLBACK(set_callback_sin_wave), user_data);
   gtk_box_append(GTK_BOX(box), button);
 
   GtkAdjustment *adj =
@@ -136,6 +164,18 @@ void activate(GtkApplication *app, gpointer user_data)
 
   g_signal_connect(
     adj, "value-changed", G_CALLBACK(change_freq), user_data);
+  g_signal_connect(
+    adj, "value-changed", G_CALLBACK(update_text), text);
+
+  gtk_box_append(GTK_BOX(box), scale);
+  gtk_box_append(GTK_BOX(box), text);
+
+  adj = gtk_adjustment_new(4.0, 0.0, 100.0, 1.0, 0.0, 0.0);
+  scale = gtk_scale_new(GTK_ORIENTATION_HORIZONTAL, adj);
+  text = gtk_text_new();
+
+  g_signal_connect(
+    adj, "value-changed", G_CALLBACK(change_gain), user_data);
   g_signal_connect(
     adj, "value-changed", G_CALLBACK(update_text), text);
 

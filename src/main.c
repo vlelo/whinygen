@@ -47,7 +47,8 @@ int main(int argc, char *argv[])
   // SDL_AudioSpec obtained;
   //
   // if ((dev = SDL_OpenAudioDevice(
-  //        NULL, 0, &desired, &obtained, SDL_AUDIO_ALLOW_ANY_CHANGE)) ==
+  //        NULL, 0, &desired, &obtained, SDL_AUDIO_ALLOW_ANY_CHANGE))
+  //        ==
   //     0)
   // {
   //   fprintf(stderr,
@@ -56,8 +57,10 @@ int main(int argc, char *argv[])
   //   exit(EXIT_FAILURE);
   // };
 
-	audioData_t *audio_data = malloc(sizeof(audioData_t));
-	audio_data -> callback = WHITE_NOISE;
+  audioData_t *audio_data = malloc(sizeof(audioData_t));
+  audio_data->callback = WHITE_NOISE_PASSIVE;
+  audio_data->freq = 440;
+  audio_data->gain = 4.0;
 
   app = gtk_application_new("xyz.vleo.whinygen",
                             G_APPLICATION_FLAGS_NONE);
@@ -77,7 +80,7 @@ int main(int argc, char *argv[])
   // }
 
   SDL_Quit();
-	free(audio_data);
+  free(audio_data);
   g_object_unref(app);
 
   return status;

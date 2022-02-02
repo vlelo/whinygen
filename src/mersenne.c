@@ -7,12 +7,6 @@
 static uint32_t MT[MERSENNE_n];
 static size_t m_index = MERSENNE_n + 1;
 
-/**
- * @brief Initialize the random number generator from a seed
- *
- * @param seed (uint32_t)
- * @param MT[MERSENNE_n] (uint32_t)
- */
 void seed_mt(uint32_t seed)
 {
   m_index = MERSENNE_n;

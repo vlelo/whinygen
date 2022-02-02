@@ -13,7 +13,10 @@
 #define SAMP_FREQ 48000
 #define M_2PI_FS (2.0 * M_PI * (double) SAMP_FREQ)
 // #define VOLUME_MASK (0b1000001111111111)
-#define VOLUME_MASK(shift) (((1 << shift) - 1) | 1 << 15)
+// #define VOLUME_MASK(shift) (((1 << shift) - 1) | 1 << 15)
+#define VOLUME_MASK(sound, shift) ((sound) >> (shift))
+
+#define VOLUME_SHIFT 3
 
 #define GAIN 4
 #define M_2PI_FT_FS(freq) ((double) (2.0 * M_PI * F_I_DIVISION(freq, SAMP_FREQ)))
